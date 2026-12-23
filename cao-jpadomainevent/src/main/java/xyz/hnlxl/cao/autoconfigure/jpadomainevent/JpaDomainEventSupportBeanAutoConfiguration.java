@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration;
+import org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
@@ -20,7 +20,7 @@ import xyz.hnlxl.cao.jpadomainevent.store.StoreService;
  */
 @Configuration
 @ConditionalOnClass(EventStreamItem.class)
-@AutoConfigureAfter(JpaRepositoriesAutoConfiguration.class)
+@AutoConfigureAfter(DataJpaRepositoriesAutoConfiguration.class)
 @EnableJpaAuditing
 public class JpaDomainEventSupportBeanAutoConfiguration {
 

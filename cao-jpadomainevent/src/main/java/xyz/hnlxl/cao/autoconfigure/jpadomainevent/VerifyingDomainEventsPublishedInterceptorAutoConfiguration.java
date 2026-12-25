@@ -21,7 +21,7 @@ public class VerifyingDomainEventsPublishedInterceptorAutoConfiguration {
 
   /** Javadoc omitted. */
   @Bean
-  public HibernatePropertiesCustomizer hibernatePropertiesCustomizer() {
+  HibernatePropertiesCustomizer hibernatePropertiesCustomizer() {
     return (hibernateProperties) -> {
       hibernateProperties.put("hibernate.session_factory.interceptor",
           new VerifyingDomainEventsPublishedInterceptor());

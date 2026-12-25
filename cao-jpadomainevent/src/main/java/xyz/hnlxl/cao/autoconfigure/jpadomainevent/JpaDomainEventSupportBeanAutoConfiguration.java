@@ -26,7 +26,7 @@ public class JpaDomainEventSupportBeanAutoConfiguration {
 
   @Bean
   @ConditionalOnMissingBean
-  public StoreService storeService(@Autowired EventStreamItemRepo eventStreamItemRepo) {
+  StoreService storeService(@Autowired EventStreamItemRepo eventStreamItemRepo) {
     return new StoreService(eventStreamItemRepo);
   }
 }

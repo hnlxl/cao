@@ -1,6 +1,5 @@
 package xyz.hnlxl.cao.autoconfigure.jpadomainevent;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -20,8 +19,11 @@ import xyz.hnlxl.cao.jpadomainevent.store.StoreService;
 @ConditionalOnClass(EventStreamItem.class)
 @AutoConfigureAfter(JpaDomainEventSupportBeanAutoConfiguration.class)
 public class JpaDomainEventSupportListenerAutoConfiguration {
-  @Autowired
-  private StoreService storeService;
+  private final StoreService storeService;
+
+  JpaDomainEventSupportListenerAutoConfiguration(StoreService storeService) {
+    this.storeService = storeService;
+  }
 
   @TransactionalEventListener(fallbackExecution = true, phase = TransactionPhase.BEFORE_COMMIT)
   public void listenSpecialEventForStoring(SpecialEventForStoring event) {

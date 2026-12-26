@@ -23,17 +23,13 @@
 		</dependency>
 
 		<!-- Use Jackson as the default tool for strongly typed JSON using -->
+		<!-- Note: Use Jackson as a utility only (no Spring Boot JSON). 
+			Important: Never configure JsonMapper or similar objects as Beans, 
+				whether because they are utilities rather than beans, 
+				or to avoid disrupting Spring Boot JSON's auto-configuration. -->
 		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
+			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.fasterxml.jackson.datatype</groupId>
-			<artifactId>jackson-datatype-jdk8</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.fasterxml.jackson.datatype</groupId>
-			<artifactId>jackson-datatype-jsr310</artifactId>
 		</dependency>
 
 		<!--Use Json-Path as the tool for weakly typed JSON using -->

@@ -1,15 +1,11 @@
 package xyz.hnlxl.cao.jpadomainevent.store;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 import xyz.hnlxl.cao.domainbase.DomainSupportException;
 import xyz.hnlxl.cao.domainbase.SpecialEventForStoring;
 
@@ -24,16 +20,13 @@ public class StoreService {
   private static final String KEY_CONTENT = "c";
 
   private EventStreamItemRepo repo;
-  private ObjectMapper objectMapper;
+  private JsonMapper jsonMapper;
 
   /** Constructor. */
   public StoreService(EventStreamItemRepo repo) {
     super();
     this.repo = repo;
-    this.objectMapper = JsonMapper.builder()
-        .addModule(new Jdk8Module())
-        .addModule(new JavaTimeModule())
-        .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+    this.jsonMapper = JsonMapper.builder()
         .build();
   }
 
@@ -59,8 +52,8 @@ public class StoreService {
         }).collect(Collectors.toList());
     String eventsJson = "";
     try {
-      eventsJson = objectMapper.writeValueAsString(packagedEvents);
-    } catch (JsonProcessingException e) {
+      eventsJson = jsonMapper.writeValueAsString(packagedEvents);
+    } catch (JacksonException e) {
       throw new DomainSupportException("Can't serialize event when storing", e);
     }
     entity.setEvents(eventsJson);

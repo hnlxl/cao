@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>xyz.hnlxl.cao</groupId>
+		<artifactId>cao-parent</artifactId>
+		<version>${revision}</version>
+		<relativePath>../cao-parent</relativePath>
+	</parent>
+	<artifactId>cao-util</artifactId>
+	<name>cao-util</name>
+	<description>Base Utilities</description>
+
+	<dependencies>
+		<!-- Optional Lombok. Upper-level projects can decide whether to use Lombok 
+			or not -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Use Jackson as the default tool for strongly typed JSON using -->
+		<!-- Note: Use Jackson as a utility only (no Spring Boot JSON). 
+			Important: Never configure JsonMapper or similar objects as Beans, 
+				whether because they are utilities rather than beans, 
+				or to avoid disrupting Spring Boot JSON's auto-configuration. -->
+		<dependency>
+			<groupId>tools.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+
+		<!--Use Json-Path as the tool for weakly typed JSON using -->
+		<dependency>
+			<groupId>com.jayway.jsonpath</groupId>
+			<artifactId>json-path</artifactId>
+		</dependency>
+	</dependencies>
+
+</project>
